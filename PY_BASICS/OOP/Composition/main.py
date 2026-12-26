@@ -26,6 +26,11 @@ car.start_car()
 # 2. Inside the Car class, we created an Engine object.
 # 3. The Car uses the Engine's functionality.
 # A Car HAS AN Engine.
-
+################################################################################
 # Why use composition?
 # Because we can build complex classes by combining smaller, reusable classes.
+################################################################################
+# Why is composition often preferred over inheritance?
+# Composition is often preferred because it provides flexibility and reduces tight coupling. 
+# Instead of inheriting all behavior from a parent class, a class can use only the functionality it needs from other objects. 
+# This makes the code easier to modify, test and maintain.
