@@ -1,51 +1,31 @@
-# ===== TIGHT COMPOSITION START =====
-
 class Engine:
     def start(self):
         print("Engine started")
 
 
-class CarTight:
+class Car:
     def __init__(self):
         self.engine = Engine()
 
-    def drive(self):
+    def start_car(self):
         self.engine.start()
-        print("Car is moving")
+        print("Car started")
 
 
-print("\n--- TIGHT COMPOSITION OUTPUT ---")
-car1 = CarTight()
-car1.drive()
-print("--- TIGHT COMPOSITION END ---\n")
+car = Car()
+car.start_car()
+# Inheritance — IS-A relationship
+# Inheritance means one class derives properties and methods from another class.
+################################################################################
+# Composition — HAS-A relationship
+# Composition means creating a class using objects of other classes.
 
+# In simple words, one class contains another class's object.
+# Understand what happened:
+# 1. We created an Engine class.
+# 2. Inside the Car class, we created an Engine object.
+# 3. The Car uses the Engine's functionality.
+# A Car HAS AN Engine.
 
-# ===== LOOSE COMPOSITION / DEPENDENCY INJECTION START =====
-
-class PetrolEngine:
-    def start(self):
-        print("Petrol engine started")
-
-class ElectricEngine:
-    def start(self):
-        print("Electric engine started")
-
-class CarLoose:
-    def __init__(self, engine):
-        self.engine = engine
-
-    def drive(self):
-        self.engine.start()
-        print("Car is moving")
-
-
-print("--- LOOSE COMPOSITION OUTPUT ---")
-engine1 = PetrolEngine()
-engine2 = ElectricEngine()
-#car2 = CarLoose(PetrolEngine())
-car2 = CarLoose(engine1)
-car3 = CarLoose(engine2)
-
-car2.drive()
-car3.drive()
-print("--- LOOSE COMPOSITION END ---")
+# Why use composition?
+# Because we can build complex classes by combining smaller, reusable classes.
